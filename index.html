@@ -111,7 +111,7 @@
   <header>
     <div class="eyebrow">USC AUV · Barracuda</div>
     <h1>Wet Test Guide</h1>
-    <span class="lede">A wet test as a timeline — pack before leaving, then run the on-site setup with the hardware and software teams working in parallel, and finish in the water.</span>
+    <span class="lede">Wet test guide for the 2026 AUV Barracuda test.</span>
     <div class="meter">
       <div class="ring">
         <svg width="84" height="84" viewBox="0 0 84 84">
@@ -152,7 +152,7 @@
     <div id="inwaterBody"></div>
   </section>
 
-  <footer>Check items off as you go · safety-gauge value &amp; router SSID still to confirm</footer>
+  <footer>© wuisabel-gif · All rights reserved</footer>
 </div>
 
 <script>
@@ -172,6 +172,9 @@ const PRESITE = [
     {name:"Power bank — for the Jetson (AGX)", isNew:true},
     {name:"Power banks — one for each computer / laptop", isNew:true},
   ]},
+  {label:"Software / code prep", items:[
+    {name:"Create a new branch for the water test", desc:"Merge in all the feature branches needed for the test so everything is in one place before heading out.", isNew:true},
+  ]},
   {label:"Laptop software setup", items:[
     {name:"Foxglove Studio installed"},{name:"barracuda-topside-ui repo cloned locally"},
     {name:"foxglove_layouts imported into Foxglove Studio"},
@@ -183,7 +186,7 @@ const ONSITE = [
   {
     mark:"T1", title:"Setup & verification", note:"Both teams work in parallel.",
     hardware:[
-      {name:"Connect all internal hardware — <b>except the Jetson</b>"},
+      {name:"Connect all internal hardware — <b>except the Jetson, IMU, and ZED camera</b>", desc:"Those three are handled by the software team in the lane on the right."},
     ],
     software:[
       {name:"Power up the router and the Jetson"},
@@ -200,7 +203,7 @@ const ONSITE = [
     ],
     hardware:[
       {name:"Close up the sub and start the vacuum seal test"},
-      {name:"Wait 10 minutes and watch the seal hold", flag:"Safety-gauge target not yet specified — confirm the value to hold/read."},
+      {name:"Wait 10 minutes and watch the seal hold", flag:"Safety-gauge target — to be confirmed."},
     ],
   },
 ];
