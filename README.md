@@ -17,7 +17,4 @@ The guide is laid out as a timeline:
 ## Still to confirm
 
 - **Safety-gauge value** for the 10-minute vacuum seal test.
-- **Router SSID** — `uscfrlnet-5g` vs `urcfrlnet-5g`.
 
----
-© wuisabel-gif · All rights reserved

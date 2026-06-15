@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barracuda Wet Test Guide</title>
+<style>
+  :root{
+    --navy:#1a2332; --navy-2:#212d40; --navy-3:#2a3850;
+    --teal:#2d8b8b; --teal-bright:#3fb5b5; --seafoam:#a8dadc;
+    --cream:#f1faee; --muted:#8fa3b0; --line:rgba(168,218,220,.14);
+    --hw:#e8b974; --sw:#7db8d8; --iw:#a8dadc; --prep:#b8a8dc; --warn:#f0a868;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"DejaVu Sans","Segoe UI",system-ui,sans-serif;
+    background:
+      radial-gradient(1100px 560px at 82% -12%, rgba(45,139,139,.18), transparent 58%),
+      radial-gradient(900px 500px at -12% 112%, rgba(168,218,220,.08), transparent 55%),
+      var(--navy);
+    color:var(--cream);min-height:100vh;line-height:1.55;padding:0 0 80px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  header{position:relative;padding:54px 0 30px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:"DejaVu Sans",monospace;font-size:12px;font-weight:700;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--seafoam);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--teal);border-radius:2px}
+  h1{font-family:"DejaVu Sans",sans-serif;font-weight:700;font-size:clamp(34px,5.6vw,54px);letter-spacing:-.02em;line-height:1.02;
+    background:linear-gradient(180deg,var(--cream),var(--seafoam));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{display:block;color:var(--muted);font-weight:400;font-size:15.5px;margin-top:16px;max-width:64ch;line-height:1.6}
+
+  .meter{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px;align-items:center}
+  .ring{position:relative;width:84px;height:84px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:"DejaVu Sans",sans-serif;font-weight:700;font-size:19px;color:var(--seafoam)}
+  .stat .n{font-family:"DejaVu Sans",sans-serif;font-size:26px;font-weight:700}
+  .stat .n .accent{color:var(--teal-bright)}
+  .stat .l{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.16em;margin-top:3px}
+  .reset{margin-left:auto;align-self:center;background:transparent;border:1px solid var(--line);color:var(--muted);
+    font-family:"DejaVu Sans",sans-serif;font-size:12px;letter-spacing:.04em;padding:9px 16px;border-radius:99px;cursor:pointer;transition:.2s}
+  .reset:hover{border-color:var(--teal);color:var(--seafoam)}
+
+  .timeline{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+  .timeline a{flex:1;min-width:150px;text-decoration:none;background:var(--navy-2);border:1px solid var(--line);
+    border-radius:12px;padding:11px 14px;transition:.2s;display:flex;align-items:center;gap:11px}
+  .timeline a:hover{border-color:var(--teal-bright);transform:translateY(-1px)}
+  .timeline .pn{font-family:"DejaVu Sans",sans-serif;font-weight:700;font-size:13px;color:var(--navy);
+    background:linear-gradient(135deg,var(--seafoam),var(--teal-bright));width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none}
+  .timeline .pt{font-size:12.5px;font-weight:600;color:var(--cream);line-height:1.25}
+
+  section{margin-top:46px;scroll-margin-top:18px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:5px}
+  .num{font-family:"DejaVu Sans",sans-serif;font-size:14px;font-weight:700;color:var(--navy);
+    background:linear-gradient(135deg,var(--seafoam),var(--teal-bright));width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;box-shadow:0 3px 12px rgba(45,139,139,.4)}
+  h2{font-family:"DejaVu Sans",sans-serif;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .sec-head .count{font-family:"DejaVu Sans",monospace;font-size:12.5px;color:var(--muted);margin-left:auto;background:var(--navy-2);padding:4px 11px;border-radius:99px;border:1px solid var(--line)}
+  .sec-sub{font-size:13.5px;color:var(--muted);margin:3px 0 18px 44px}
+
+  .group-label{font-family:"DejaVu Sans",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:22px 0 11px 2px;display:flex;align-items:center;gap:9px}
+  .group-label::before{content:"";width:9px;height:9px;border-radius:3px;background:currentColor;transform:rotate(45deg)}
+  .gl-prep{color:var(--prep)} .gl-iw{color:var(--iw)}
+
+  .row{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:start;background:var(--navy-2);
+    border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px;transition:border-color .2s,transform .12s,box-shadow .2s}
+  .row:hover{border-color:rgba(63,181,181,.4);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .row.done{opacity:.5}
+  .row.done .name{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .check{width:22px;height:22px;border-radius:7px;border:2px solid var(--muted);cursor:pointer;flex:none;display:grid;place-items:center;transition:.18s;background:transparent;margin-top:1px}
+  .check:hover{border-color:var(--teal-bright)}
+  .check.on{background:linear-gradient(135deg,var(--teal-bright),var(--teal));border-color:var(--teal-bright)}
+  .check svg{width:12px;height:12px;stroke:var(--navy);stroke-width:3.6;fill:none;opacity:0;transition:.18s}
+  .check.on svg{opacity:1}
+  .name{font-size:14.5px;font-weight:600;letter-spacing:-.005em;color:var(--cream)}
+  .step-n{color:var(--teal-bright);font-family:"DejaVu Sans",sans-serif;font-weight:700;font-size:14px;margin-right:9px}
+  .desc{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .desc code,.name code{font-family:"DejaVu Sans",monospace;background:var(--navy-3);padding:1px 6px;border-radius:5px;font-size:11.5px;color:var(--seafoam)}
+  .flag{display:inline-flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;font-weight:600;color:var(--warn);
+    background:rgba(240,168,104,.12);border:1px solid rgba(240,168,104,.3);border-radius:7px;padding:5px 9px;line-height:1.45}
+  .flag::before{content:"⚠";font-size:12px}
+
+  .pack{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  .pack .row{margin-bottom:0}
+  .pack .name{font-weight:500}
+  .new-tag{font-family:"DejaVu Sans",monospace;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--prep);
+    background:rgba(184,168,220,.16);padding:2px 6px;border-radius:5px;margin-left:8px;vertical-align:middle}
+
+  /* ===== two-lane timeline ===== */
+  .tblock{background:rgba(33,45,64,.45);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;margin-bottom:18px;position:relative}
+  .tblock-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .tmark{font-family:"DejaVu Sans",monospace;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--navy);
+    background:var(--seafoam);padding:4px 10px;border-radius:7px;flex:none}
+  .tblock-head .tt{font-size:16px;font-weight:700;color:var(--cream)}
+  .tblock-note{font-size:12.5px;color:var(--muted);margin:0 0 14px 0;font-style:italic}
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:relative}
+  .lanes::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;background:var(--line);transform:translateX(-.5px)}
+  @media(max-width:620px){.lanes{grid-template-columns:1fr}.lanes::before{display:none}.pack{grid-template-columns:1fr}.timeline a{min-width:0}}
+  .lane-head{font-family:"DejaVu Sans",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .lane-head::before{content:"";width:9px;height:9px;border-radius:99px;background:currentColor}
+  .lane-hw .lane-head{color:var(--hw)} .lane-sw .lane-head{color:var(--sw)}
+  .lane .row{background:var(--navy-2)}
+
+  footer{margin-top:52px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">USC AUV · Barracuda</div>
+    <h1>Wet Test Guide</h1>
+    <span class="lede">A wet test as a timeline — pack before leaving, then run the on-site setup with the hardware and software teams working in parallel, and finish in the water.</span>
+    <div class="meter">
+      <div class="ring">
+        <svg width="84" height="84" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="36" fill="none" stroke="rgba(168,218,220,.12)" stroke-width="7"/>
+          <circle id="ringFill" cx="42" cy="42" r="36" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8dadc"/><stop offset="1" stop-color="#2d8b8b"/></linearGradient></defs>
+        </svg>
+        <div class="pct" id="pctLabel">0%</div>
+      </div>
+      <div class="stat"><div class="n"><span id="doneCount" class="accent">0</span> / <span id="totalCount">0</span></div><div class="l">Items checked</div></div>
+      <button class="reset" id="resetBtn">Reset all</button>
+    </div>
+    <nav class="timeline">
+      <a href="#presite"><span class="pn">1</span><span class="pt">Pre-site</span></a>
+      <a href="#onsite"><span class="pn">2</span><span class="pt">On-site setup (parallel)</span></a>
+      <a href="#inwater"><span class="pn">3</span><span class="pt">In-water</span></a>
+    </nav>
+  </header>
+
+  <!-- PHASE 1 — PRE-SITE -->
+  <section id="presite">
+    <div class="sec-head"><span class="num">1</span><h2>Pre-site</h2><span class="count" id="c1"></span></div>
+    <p class="sec-sub">Before heading to the site — pack and prep everything.</p>
+    <div id="presiteBody"></div>
+  </section>
+
+  <!-- PHASE 2 — ON-SITE PARALLEL TIMELINE -->
+  <section id="onsite">
+    <div class="sec-head"><span class="num">2</span><h2>On-site setup</h2><span class="count" id="c2"></span></div>
+    <p class="sec-sub">Hardware and software teams run these two lanes at the same time.</p>
+    <div id="onsiteBody"></div>
+  </section>
+
+  <!-- PHASE 3 — IN-WATER -->
+  <section id="inwater">
+    <div class="sec-head"><span class="num">3</span><h2>In-water testing</h2><span class="count" id="c3"></span></div>
+    <p class="sec-sub">Once the seal holds, the vehicle goes in the water.</p>
+    <div id="inwaterBody"></div>
+  </section>
+
+  <footer>Check items off as you go · safety-gauge value &amp; router SSID still to confirm</footer>
+</div>
+
+<script>
+const PRESITE = [
+  {label:"Vehicle & gear", items:[
+    {name:"Barracuda vehicle"},{name:"Battery"},
+    {name:"BlueRobotics Fathom-X Tether Interface (blue box + USB A–to–USB B cable)"},
+    {name:"Tether (yellow tether spool)"},{name:"GL-iNet travel router (from the Maker Space)"},
+    {name:"Vacuum test setup (pump)"},
+  ]},
+  {label:"Tools", items:[
+    {name:"Small screwdriver", isNew:true},{name:"Allen key"},{name:"Red tool box"},
+  ]},
+  {label:"Power", items:[
+    {name:"Power station"},{name:"Extension cable"},
+    {name:"Power bank — for the GL-iNet router", isNew:true},
+    {name:"Power bank — for the Jetson (AGX)", isNew:true},
+    {name:"Power banks — one for each computer / laptop", isNew:true},
+  ]},
+  {label:"Laptop software setup", items:[
+    {name:"Foxglove Studio installed"},{name:"barracuda-topside-ui repo cloned locally"},
+    {name:"foxglove_layouts imported into Foxglove Studio"},
+  ]},
+];
+
+// On-site = parallel two-lane timeline blocks
+const ONSITE = [
+  {
+    mark:"T1", title:"Setup & verification", note:"Both teams work in parallel.",
+    hardware:[
+      {name:"Connect all internal hardware — <b>except the Jetson</b>"},
+    ],
+    software:[
+      {name:"Power up the router and the Jetson"},
+      {name:"Reconnect to the Jetson over the onsite router", desc:"Onsite Wi-Fi: <code>uscfrlnet-5g</code>."},
+      {name:"Connect the ZED camera, IMU, etc."},
+      {name:"SSH-verify the RPi at <code>192.168.8.2</code>", desc:"Get the keys from Taka / Isabella; name the connection \u201Crpi\u201D."},
+      {name:"Verify all sensors and thrusters are working", desc:"Run <code>docker compose up</code> for the sensor health stack, then command thrusters (publish <code>/barracuda/cmd_thrust</code> as an 8-newton array, or joystick wrench); confirm topics + telemetry are nominal."},
+    ],
+  },
+  {
+    mark:"T2", title:"Install & seal", note:"Software installs first, then hardware closes up and seals.",
+    software:[
+      {name:"Put the Jetson and sensors back in"},
+    ],
+    hardware:[
+      {name:"Close up the sub and start the vacuum seal test"},
+      {name:"Wait 10 minutes and watch the seal hold", flag:"Safety-gauge target not yet specified — confirm the value to hold/read."},
+    ],
+  },
+];
+
+const INWATER = [
+  {n:1, name:"Put it in the water and check buoyancy", desc:"It should be slightly positively buoyant."},
+  {n:2, name:"Test sub movement underwater", desc:"Check movement matches joystick input."},
+  {n:3, name:"Test the GTSAM pose estimation in the pool", desc:"Standalone — not yet integrated into the trajectory pipeline."},
+  {n:4, name:"Test trajectory generation in costmap", desc:"Visually confirm trajectory effectiveness in the pool."},
+  {n:5, name:"Record data using the data tool", desc:"Record with the gate in the water."},
+];
+
+const CIRC=226; let done=0,total=0; const checks=[];
+function refresh(){
+  document.getElementById("doneCount").textContent=done;
+  document.getElementById("totalCount").textContent=total;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById("pctLabel").textContent=pct+"%";
+  document.getElementById("ringFill").style.strokeDashoffset=CIRC*(1-pct/100);
+}
+function makeRow(item,opts={}){
+  total++;
+  const el=document.createElement("div");
+  el.className="row";
+  const stepN=opts.n?`<span class="step-n">${opts.n}.</span>`:"";
+  const newTag=item.isNew?`<span class="new-tag">NEW</span>`:"";
+  el.innerHTML=`
+    <button class="check" aria-label="Check item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></button>
+    <div>
+      <div class="name">${stepN}${item.name}${newTag}</div>
+      ${item.desc?`<div class="desc">${item.desc}</div>`:""}
+      ${item.flag?`<div class="flag">${item.flag}</div>`:""}
+    </div>`;
+  const chk=el.querySelector(".check");
+  checks.push({chk,el});
+  chk.addEventListener("click",()=>{chk.classList.toggle("on");el.classList.toggle("done");done+=chk.classList.contains("on")?1:-1;refresh();});
+  return el;
+}
+
+// phase 1
+const p1=document.getElementById("presiteBody");
+let c1=0;
+PRESITE.forEach(g=>{
+  const gl=document.createElement("div");gl.className="group-label gl-prep";gl.textContent=g.label;p1.appendChild(gl);
+  const wrap=document.createElement("div");wrap.className="pack";
+  g.items.forEach(it=>{wrap.appendChild(makeRow(it));c1++;});
+  p1.appendChild(wrap);
+});
+document.getElementById("c1").textContent=c1+" items";
+
+// phase 2 — parallel lanes
+const p2=document.getElementById("onsiteBody");
+let c2=0;
+ONSITE.forEach(b=>{
+  const block=document.createElement("div");block.className="tblock";
+  block.innerHTML=`<div class="tblock-head"><span class="tmark">${b.mark}</span><span class="tt">${b.title}</span></div>
+    <p class="tblock-note">${b.note}</p>`;
+  const lanes=document.createElement("div");lanes.className="lanes";
+  const hw=document.createElement("div");hw.className="lane lane-hw";
+  hw.innerHTML=`<div class="lane-head">Hardware</div>`;
+  b.hardware.forEach(it=>{hw.appendChild(makeRow(it));c2++;});
+  const sw=document.createElement("div");sw.className="lane lane-sw";
+  sw.innerHTML=`<div class="lane-head">Software</div>`;
+  b.software.forEach(it=>{sw.appendChild(makeRow(it));c2++;});
+  lanes.appendChild(hw);lanes.appendChild(sw);
+  block.appendChild(lanes);
+  p2.appendChild(block);
+});
+document.getElementById("c2").textContent=c2+" items";
+
+// phase 3
+const p3=document.getElementById("inwaterBody");
+INWATER.forEach(s=>p3.appendChild(makeRow(s,{n:s.n})));
+document.getElementById("c3").textContent=INWATER.length+" steps";
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  checks.forEach(({chk,el})=>{chk.classList.remove("on");el.classList.remove("done");});done=0;refresh();
+});
+refresh();
+</script>
+</body>
+</html>
